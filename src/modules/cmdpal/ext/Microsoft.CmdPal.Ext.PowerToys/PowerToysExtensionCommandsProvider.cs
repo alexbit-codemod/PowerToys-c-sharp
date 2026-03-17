@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using Microsoft.CommandPalette.Extensions;
 using Microsoft.CommandPalette.Extensions.Toolkit;
 using PowerToysExtension.Helpers;
+using PowerToysExtension.Properties;
 
 namespace PowerToysExtension;
 
@@ -15,15 +16,18 @@ public partial class PowerToysExtensionCommandsProvider : CommandProvider
 
     public PowerToysExtensionCommandsProvider()
     {
-        DisplayName = "PowerToys";
-        Icon = PowerToysResourcesHelper.IconFromSettingsIcon("PowerToys.png");
+        DisplayName = Resources.PowerToys_DisplayName;
+        Icon = PowerToysResourcesHelper.ProviderIcon();
         _commands = [
             new CommandItem(new Pages.PowerToysListPage())
             {
-                Title = "PowerToys",
-                Subtitle = "PowerToys commands and settings",
+                Title = Resources.PowerToys_DisplayName,
+                Subtitle = Resources.PowerToys_Subtitle,
             },
         ];
+
+        SettingsChangeNotifier.SettingsChanged += RaiseModuleItemsChanged;
+        KeyboardManagerStateService.StatusChanged += RaiseModuleItemsChanged;
     }
 
     public override ICommandItem[] TopLevelCommands()
@@ -46,5 +50,25 @@ public partial class PowerToysExtensionCommandsProvider : CommandProvider
         }
 
         return fallbacks.ToArray();
+    }
+
+    public override ICommandItem? GetCommandItem(string id)
+    {
+        // First check top-level commands.
+        var allCommands = ModuleCommandCatalog.GetAllItems();
+        foreach (var li in allCommands)
+        {
+            if (li?.Command is ICommand cmd && cmd.Id == id)
+            {
+                return li;
+            }
+        }
+
+        return null;
+    }
+
+    private void RaiseModuleItemsChanged()
+    {
+        RaiseItemsChanged();
     }
 }
