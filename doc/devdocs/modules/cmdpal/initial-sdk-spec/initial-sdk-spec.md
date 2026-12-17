@@ -1820,7 +1820,7 @@ var onOff = instance.Settings.Get("onOff");
 
 ### Status messages
 
-<img src="./grid-actions-mock.png" height="300px" /> <img src="./grid-status-loading-mock.png" height="300px" /> <img src="./grid-status-success-mock.png" height="300px" />
+<img src="./grid-actions-mock.png" alt="Command Palette grid actions mockup" height="300px" /> <img src="./grid-status-loading-mock.png" alt="Command Palette loading status mockup" height="300px" /> <img src="./grid-status-success-mock.png" alt="Command Palette success status mockup" height="300px" />
 
 Extensions will want to be able to communicate feedback to the user, based on
 what's going on inside the extension.
