@@ -1,7 +1,7 @@
 <p align="center">
     <picture>
       <source media="(prefers-color-scheme: light)" srcset="./doc/images/readme/pt-hero.light.png" />
-      <img src="./doc/images/readme/pt-hero.dark.png" />
+      <img src="./doc/images/readme/pt-hero.dark.png" alt="" />
   </picture>
 </p>
 <h1 align="center">
@@ -59,7 +59,7 @@ You can easily install PowerToys from the Microsoft Store:
   <a style="text-decoration:none" href="https://aka.ms/getPowertoys">
     <picture>
       <source media="(prefers-color-scheme: light)" srcset="doc/images/readme/StoreBadge-dark.png" width="148" />
-      <img src="doc/images/readme/StoreBadge-light.png" width="148" />
+      <img src="doc/images/readme/StoreBadge-light.png" alt="Microsoft Store" width="148" />
   </picture></a>
 </p>
 </details>

@@ -9,22 +9,22 @@
 
 Type HelloModule into start search and observe that it was installed:
 
-<img src="../images/msix/hello-module-start.png">
+<img src="../images/msix/hello-module-start.png" alt="HelloModule in Start search results">
 
 Open PowerToys settings and change the stub setting to something:
 
-<img src="../images/msix/hello-module-settings-page.png">
+<img src="../images/msix/hello-module-settings-page.png" alt="HelloModule settings page in PowerToys Settings">
 
 Open HelloModule:
 
-<img src="../images/msix/hello-module-screen.png">
+<img src="../images/msix/hello-module-screen.png" alt="HelloModule application window">
 
 First time you press "Load Settings", it'll detect that it doesn't have permissions to access local file system and open its system settings window, toggle it there:
 
-<img src="../images/msix/hello-module-app-permissions.png">
+<img src="../images/msix/hello-module-app-permissions.png" alt="HelloModule file system access permission in Windows Settings">
 
 (it's a known uwp limitation, see https://stackoverflow.com/a/53533414/657390)
 
 HelloModule will close then, restart it, press "Load Settings" and you should see that the application was able to load the setting string which was set by the settings app:
 
-<img src="../images/msix/hello-module-loaded-settings.png">
+<img src="../images/msix/hello-module-loaded-settings.png" alt="HelloModule displaying the loaded setting string">

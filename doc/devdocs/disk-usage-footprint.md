@@ -43,27 +43,27 @@ We created a quick virtual machine.  We chose to use our fresh Windows 10 test v
 
 ### Empty disk details
 
-<img src="../images/disk-usage/empty_disk_details.png">
+<img src="../images/disk-usage/empty_disk_details.png" alt="Empty disk usage details before installing PowerToys">
 
 ### Install PowerToys to empty disk
 
-<img src="../images/disk-usage/PowerToys_install_dir.png">
+<img src="../images/disk-usage/PowerToys_install_dir.png" alt="PowerToys installation directory on the test disk">
 
 ### PowerToys installation directory size shown by File Explorer
 
 As mentioned above, File Explorer shows size of PowerToys installation dir as every hard-link is a regular file for itself
 
-<img src="../images/disk-usage/install_dir_size_v0.66.png">
+<img src="../images/disk-usage/install_dir_size_v0.66.png" alt="PowerToys v0.66 installation directory size reported by File Explorer">
 
 ### PowerToys size shown by App->Installed apps
 
-<img src="../images/disk-usage/add_remove_size_v0.66.png">
+<img src="../images/disk-usage/add_remove_size_v0.66.png" alt="PowerToys v0.66 size reported in Installed apps">
 
 ### Disk usage with PowerToys installed
 
 Real disk usage of PowerToys is shown by inspecting disk usage after installing PowerToys. Used space is now 695MB, comparing to ~35MB used space for empty disk gives us the size of ~660MB for PowerToys installation dir.
 
-<img src="../images/disk-usage/used_disk_space_v0.66.png">
+<img src="../images/disk-usage/used_disk_space_v0.66.png" alt="Disk usage after installing PowerToys v0.66">
 
 ### PowerShell command calculating size of non-hardlinks files
 
@@ -79,4 +79,4 @@ ls -Recurse -File -force -ErrorAction SilentlyContinue | ? LinkType -e HardLink 
 
 Running these commands for PowerToys v0.66 shows that size of regular files is way less than size of hard-links pointing to some of those regular files because PowerShell (same as File Explorer) also takes the size of hard-links as of regular files.
 
-<img src="../images/disk-usage/pwsh_v0.66.png">
+<img src="../images/disk-usage/pwsh_v0.66.png" alt="PowerShell size totals for regular files and hard-links in PowerToys v0.66">
